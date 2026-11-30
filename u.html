@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آئینۂ دل — Instagram Studio</title>
+    <!-- Authentic Urdu & Literary Serif Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Gulzar&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --ui-bg: #ece7de;
+            --ui-panel: #f8f5ef;
+            --ui-ink: #1e1c19;
+            --ui-muted: #6c6459;
+            --ui-border: #d6cec0;
+            --ui-accent: #7a5c32;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--ui-bg);
+            color: var(--ui-ink);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+        }
+
+        /* ================= STUDIO CONTROL PANEL ================= */
+        .studio-header {
+            background: #171614;
+            color: #f3ede2;
+            padding: 22px 28px 18px;
+            border-bottom: 1px solid #302c26;
+        }
+
+        .studio-header-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .brand-title h1 {
+            margin: 0;
+            font-family: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: #e6d5b8;
+            line-height: 1.5;
+        }
+
+        .brand-title span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #a89982;
+        }
+
+        .studio-hint {
+            font-size: 0.82rem;
+            color: #a39a8c;
+            max-width: 520px;
+        }
+
+        .controls-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(248, 245, 239, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--ui-border);
+            padding: 12px 24px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .controls-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+            align-items: flex-end;
+        }
+
+        .ctrl-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ctrl-group label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ui-muted);
+        }
+
+        select, input[type="text"] {
+            padding: 7px 11px;
+            border: 1px solid var(--ui-border);
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--ui-ink);
+            font-size: 0.86rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--ui-accent);
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: #1d3531;
+            color: #f4efe6;
+        }
+
+        .btn-primary:hover {
+            background: #132421;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--ui-ink);
+            border-color: var(--ui-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--ui-accent);
+            background: #faf7f2;
+        }
+
+        .btn-gold {
+            background: #8a6b3e;
+            color: #fff;
+        }
+
+        .btn-gold:hover {
+            background: #735730;
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 0.78rem;
+        }
+
+        .status-bar {
+            max-width: 1320px;
+            margin: 10px auto 0;
+            padding: 0 24px;
+            font-size: 0.84rem;
+            color: #5b5246;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ================= WORKSPACE GRID ================= */
+        .workspace {
+            max-width: 1320px;
+            margin: 22px auto 70px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
+            gap: 36px;
+            justify-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .workspace {
+                grid-template-columns: 1fr;
+                padding: 0 12px;
+            }
+        }
+
+        .card-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .card-actions {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--ui-panel);
+            border: 1px solid var(--ui-border);
+            border-radius: 8px;
+        }
+
+        .card-meta-tag {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--ui-muted);
+        }
+
+        .card-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        /* ================= INSTAGRAM POST CARD (540x675 @ scale:2 => 1080x1350) ================= */
+        .ig-card {
+            width: 540px;
+            height: 675px; /* Exact 4:5 Instagram Portrait */
+            position: relative;
+            padding: 44px 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            box-shadow: 0 18px 42px rgba(24, 20, 15, 0.14);
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .ig-card.square {
+            height: 540px; /* Exact 1:1 Square */
+            padding: 38px 42px 32px;
+        }
+
+        /* Fine outer & inner editorial frame (html2canvas safe) */
+        .frame-outer {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            border: 1px solid currentColor;
+            opacity: 0.22;
+            pointer-events: none;
+        }
+
+        .frame-inner {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            right: 22px;
+            bottom: 22px;
+            border: 1px solid currentColor;
+            opacity: 0.09;
+            pointer-events: none;
+        }
+
+        /* Corner flourishes via clean SVG */
+        .corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            opacity: 0.48;
+        }
+        .corner.tl { top: 14px; left: 14px; }
+        .corner.tr { top: 14px; right: 14px; transform: scaleX(-1); }
+        .corner.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+        .corner.br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+        /* Card Header */
+        .ig-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(138, 107, 62, 0.22);
+        }
+
+        .ig-book-title {
+            font-family: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            letter-spacing: 0;
+            direction: rtl;
+        }
+
+        .ig-quarter-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 600;
+            opacity: 0.78;
+        }
+
+        /* Center Content */
+        .ig-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+            padding: 12px 6px;
+            gap: 18px;
+        }
+
+        .ig-heading-ur {
+            font-family: 'Gulzar', 'Noto Naskh Arabic', serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+            opacity: 0.84;
+            padding: 2px 14px;
+            border-radius: 99px;
+            border: 1px solid rgba(138, 107, 62, 0.35);
+            direction: rtl;
+            line-height: 1.9;
+        }
+
+        .ig-urdu {
+            direction: rtl;
+            unicode-bidi: isolate;
+            width: 100%;
+            font-family: var(--urdu-font, 'Jameel Noori Nastaliq', 'Noto Nastaliq Urdu', 'Gulzar', serif);
+            font-size: 1.68rem;
+            line-height: 2.35;
+            padding: 8px 4px;
+            outline: none;
+        }
+
+        .ig-card.square .ig-urdu {
+            font-size: 1.48rem;
+            line-height: 2.2;
+        }
+
+        /* Adjust line-height neatly for non-Nastaliq modes */
+        .font-naskh .ig-urdu {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            font-size: 1.48rem;
+            line-height: 1.95;
+            font-weight: 600;
+        }
+
+        .font-gulzar .ig-urdu {
+            font-family: 'Gulzar', 'Amiri', serif;
+            font-size: 1.56rem;
+            line-height: 2.15;
+        }
+
+        .font-amiri .ig-urdu {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            line-height: 2.0;
+            font-weight: 700;
+        }
+
+        .ig-divider {
+            width: 56px;
+            height: 1px;
+            opacity: 0.45;
+            margin: 2px auto;
+        }
+
+        .ig-roman {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.08rem;
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.58;
+            opacity: 0.88;
+            max-width: 94%;
+            outline: none;
+        }
+
+        .ig-card.square .ig-roman {
+            font-size: 0.98rem;
+            line-height: 1.48;
+        }
+
+        .hide-roman .ig-roman,
+        .hide-roman .ig-divider {
+            display: none;
+        }
+
+        .hide-roman .ig-urdu {
+            font-size: 1.92rem;
+            line-height: 2.45;
+        }
+
+        .font-naskh.hide-roman .ig-urdu {
+            font-size: 1.72rem;
+            line-height: 2.05;
+        }
+
+        .font-gulzar.hide-roman .ig-urdu {
+            font-size: 1.8rem;
+            line-height: 2.25;
+        }
+
+        /* Card Footer */
+        .ig-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+            padding-top: 14px;
+            border-top: 1px solid rgba(138, 107, 62, 0.22);
+            font-size: 0.78rem;
+        }
+
+        .ig-attrib {
+            font-family: 'Gulzar', 'Noto Naskh Arabic', serif;
+            direction: rtl;
+            font-size: 0.92rem;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .ig-handle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            opacity: 0.78;
+        }
+
+        .ig-slide-badge {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            opacity: 0.68;
+        }
+
+        /* ================= 4 MUSEUM THEMES ================= */
+        /* 1. Archival Parchment */
+        .theme-parchment {
+            background: radial-gradient(circle at 50% 35%, #f8f4ec 0%, #efe8da 100%);
+            color: #1f1c18;
+        }
+        .theme-parchment .ig-heading-ur,
+        .theme-parchment .ig-book-title,
+        .theme-parchment .corner {
+            color: #7c5f35;
+        }
+        .theme-parchment .ig-divider {
+            background: #8b6d41;
+        }
+        .theme-parchment .ig-roman {
+            color: #463d32;
+        }
+
+        /* 2. Midnight Ink */
+        .theme-midnight {
+            background: radial-gradient(circle at 50% 30%, #1d201e 0%, #121413 100%);
+            color: #efe8da;
+        }
+        .theme-midnight .ig-heading-ur,
+        .theme-midnight .ig-book-title,
+        .theme-midnight .corner {
+            color: #c8ad74;
+        }
+        .theme-midnight .ig-divider {
+            background: #c8ad74;
+        }
+        .theme-midnight .ig-roman {
+            color: #cbc2b2;
+        }
+
+        /* 3. Andalusian Sage / Teal */
+        .theme-teal {
+            background: radial-gradient(circle at 50% 30%, #1d3935 0%, #122623 100%);
+            color: #f2ece0;
+        }
+        .theme-teal .ig-heading-ur,
+        .theme-teal .ig-book-title,
+        .theme-teal .corner {
+            color: #d0b278;
+        }
+        .theme-teal .ig-divider {
+            background: #d0b278;
+        }
+        .theme-teal .ig-roman {
+            color: #d6cfc2;
+        }
+
+        /* 4. Ivory Monograph */
+        .theme-ivory {
+            background: #faf8f4;
+            color: #181818;
+        }
+        .theme-ivory .ig-heading-ur,
+        .theme-ivory .ig-book-title,
+        .theme-ivory .corner {
+            color: #5c5346;
+        }
+        .theme-ivory .ig-divider {
+            background: #8c8273;
+        }
+        .theme-ivory .ig-roman {
+            color: #504c45;
+        }
+
+        /* Carousel Expanded Shelf */
+        .carousel-shelf {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #171614;
+            color: #efe8da;
+            padding: 11px 18px;
+            border-radius: 8px;
+            border: 1px solid #8a6b3e;
+            font-size: 0.86rem;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.22s ease;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<header class="studio-header">
+    <div class="studio-header-inner">
+        <div class="brand-title">
+            <h1>آئینۂ دل</h1>
+            <span>Ghazalian Wisdom • Instagram Studio (1080×1350)</span>
+        </div>
+        <div class="studio-hint">
+            Click directly on any Urdu or Roman Urdu text inside a card to tweak words live before exporting crisp high-resolution PNG images.
+        </div>
+    </div>
+</header>
+
+<section class="controls-bar">
+    <div class="controls-inner">
+        <div class="ctrl-group">
+            <label>Filter Collection</label>
+            <select id="filterSelect">
+                <option value="all">All 30 Flagship Posts</option>
+                <option value="single">Category A: Single-Frame (14)</option>
+                <option value="carousel">Category B: Carousels (9)</option>
+                <option value="deep">Category C: Deep Unabridged (7)</option>
+                <option value="Q1">Quarter 1: ربع العبادات</option>
+                <option value="Q2">Quarter 2: ربع العادات</option>
+                <option value="Q3">Quarter 3: ربع المہلکات</option>
+                <option value="Q4">Quarter 4: ربع المنجیات</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Visual Theme</label>
+            <select id="themeSelect">
+                <option value="theme-parchment">Archival Parchment (ورقِ قدیم)</option>
+                <option value="theme-midnight">Midnight Ink (شبِ تفکر)</option>
+                <option value="theme-teal">Scholarly Teal (سبزۂ معرفت)</option>
+                <option value="theme-ivory">Ivory Monograph (سادہ کتابی)</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Urdu Script Font</label>
+            <select id="fontSelect">
+                <option value="font-nastaliq">Nastaliq (Jameel / Noto Nastaliq)</option>
+                <option value="font-gulzar">Gulzar (Refined Book Nastaliq)</option>
+                <option value="font-naskh">Noto Naskh (Ultra-Sharp Mobile)</option>
+                <option value="font-amiri">Amiri (Classical Manuscript)</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Aspect Ratio</label>
+            <select id="ratioSelect">
+                <option value="portrait">4:5 Portrait (1080×1350)</option>
+                <option value="square">1:1 Square (1080×1080)</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>Language Display</label>
+            <select id="langSelect">
+                <option value="both">Urdu + Roman Urdu</option>
+                <option value="urdu-only">Urdu Only (Minimalist)</option>
+            </select>
+        </div>
+
+        <div class="ctrl-group">
+            <label>IG Handle</label>
+            <input type="text" id="handleInput" value="@ghazalialashari" style="width: 145px;">
+        </div>
+
+        <button class="btn btn-gold" id="exportAllBtn">Export All Visible PNGs</button>
+    </div>
+</section>
+
+<div class="status-bar">
+    <span id="countStatus">Showing 30 of 30 curated posts</span>
+    <span id="exportProgress"></span>
+</div>
+
+<main class="workspace" id="workspace"></main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CORNER_SVG = `
+<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 18V2H18" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M6 12V6H12" stroke="currentColor" stroke-width="1"/>
+    <circle cx="6" cy="6" r="1.4" fill="currentColor"/>
+</svg>`;
+
+const QUOTES = [
+    // ================= CATEGORY A: SINGLE-FRAME (1–14) =================
+    {
+        id: 1, category: "single", quarter: "Q1", quarterEn: "Ibadat", bookRef: "کتاب العلم",
+        titleUr: "سفر اور سواری",
+        urdu: "جسم تو بس ایک سواری ہے، اصل مسافر ہمارا دل ہے۔ ساری عمر سواری سجانے میں لگا دی اور مسافر بھوکا رہا، تو منزل کیسے ملے گی؟",
+        roman: "Jism to bas ek sawaari hai, asl musaafir hamaara dil hai. Saari umr sawaari sajaane mein laga di aur musaafir bhooka raha, to manzil kaise milegi?"
+    },
+    {
+        id: 2, category: "single", quarter: "Q1", quarterEn: "Ibadat", bookRef: "اسرار الصلاۃ",
+        titleUr: "نماز میں دل کا حال",
+        urdu: "بے دھیانی کی نماز بس اٹھنے بیٹھنے کی مشق ہے۔ سجدے میں جو خیال بار بار آئیں، وہی بتاتے ہیں کہ نماز کے باہر دل کس کے قبضے میں رہتا ہے۔",
+        roman: "Be-dhiyaani ki namaaz bas uthne baithne ki mashq hai. Sajde mein jo khayaal baar baar aayein, wohi bataate hain keh namaaz ke baahar dil kis ke qabze mein rehta hai."
+    },
+    {
+        id: 3, category: "single", quarter: "Q1", quarterEn: "Ibadat", bookRef: "اسرار الصلاۃ",
+        titleUr: "نیکی کے اندر دھوکا",
+        urdu: "شیطان ہمیشہ گناہ کی طرف نہیں بلاتا۔ کبھی کبھی وہ انسان کو اس وقت کی نماز یا نیکی سے بھٹکانے کے لیے کسی اور نیکی کی فکر میں الجھا دیتا ہے۔",
+        roman: "Shaitaan hamesha gunaah ki taraf nahin bulaata. Kabhi kabhi woh insaan ko is waqt ki namaaz ya neki se bhatkaane ke liye kisi aur neki ki fikr mein uljha deta hai."
+    },
+    {
+        id: 4, category: "single", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب الکسب",
+        titleUr: "بازار کا امتحان",
+        urdu: "مسجد کی خاموشی اور سادہ لباس سے انسان کی اصل نہیں کھلتی۔ آدمی کے دین کا پتا بازار کے لین دین، سفر کی تھکن اور پڑوسیوں سے برتاؤ میں چلتا ہے۔",
+        roman: "Masjid ki khaamoshi aur saada libaas se insaan ki asl nahin khulti. Aadmi ke deen ka pata baazaar ke len-den, safar ki thakan aur padosiyon se bartaao mein chalta hai."
+    },
+    {
+        id: 5, category: "single", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب العزلۃ",
+        titleUr: "تنہائی کا دھوکا",
+        urdu: "تنہائی میں آدمی اپنے آپ کو بہت اچھا سمجھنے لگتا ہے، کیونکہ غصہ اور حسد اکیلے میں سوئے رہتے ہیں۔ ان کی اصل شکل تو لوگوں کے بیچ آنے پر سامنے آتی ہے۔",
+        roman: "Tanhaai mein aadmi apne aap ko bahut accha samajhne lagta hai, kyunke ghussa aur hasad akele mein soye rehte hain. Un ki asl shakl to logon ke beech aane par saamne aati hai."
+    },
+    {
+        id: 6, category: "single", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب السماع",
+        titleUr: "عادت کا پردہ",
+        urdu: "عادت بڑی ظالم چیز ہے۔ جس آیت کو سن کر پہلی بار دل کانپ اٹھا تھا، روز کی بے دھیان تلاوت اسے بھی ایک عام سی بات بنا دیتی ہے۔",
+        roman: "Aadat badi zaalim cheez hai. Jis aayat ko sun kar pehli baar dil kaanp utha tha, roz ki be-dhiyaan tilaawat use bhi ek aam si baat bana deti hai."
+    },
+    {
+        id: 7, category: "single", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب السماع",
+        titleUr: "دل کی بے نام اداسی",
+        urdu: "کبھی کبھی دل میں ایک عجیب سی بے چینی اٹھتی ہے جس کی کوئی وجہ سمجھ نہیں آتی۔ اصل میں یہ روح کو اپنے رب کی یاد آتی ہے، بس دنیا کے شور میں ہم اس پکار کو بھول بیٹھے ہیں۔",
+        roman: "Kabhi kabhi dil mein ek ajeeb si be-chaini uthti hai jis ki koi wajah samajh nahin aati. Asl mein yeh rooh ko apne Rabb ki yaad aati hai, bas dunya ke shor mein hum is pukaar ko bhool baithe hain."
+    },
+    {
+        id: 8, category: "single", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "عجائب القلب",
+        titleUr: "اندر کے بت",
+        urdu: "پتھر کے بتوں پر حیران ہونے والے، کبھی اپنے اندر بھی جھانک کر دیکھ۔ تیری عقل دن بھر خواہش اور غصے کے کتنے بتوں کے آگے جھکی رہتی ہے۔",
+        roman: "Patthar ke buton par hairaan hone waale, kabhi apne andar bhi jhaank kar dekh. Teri aql din bhar khwaahish aur ghusse ke kitne buton ke aage jhuki rehti hai."
+    },
+    {
+        id: 9, category: "single", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "عجائب القلب",
+        titleUr: "بدگمانی کا آئینہ",
+        urdu: "جو ہر کسی میں عیب ڈھونڈتا پھرتا ہے، وہ دراصل اپنے ہی دل کی گندگی دکھا رہا ہوتا ہے۔ آدمی خود اندر سے جیسا ہوتا ہے، دنیا اسے ویسی ہی نظر آتی ہے۔",
+        roman: "Jo har kisi mein aib dhoondta phirta hai, woh dar-asl apne hi dil ki gandagi dikha raha hota hai. Aadmi khud andar se jaisa hota hai, dunya use waisi hi nazar aati hai."
+    },
+    {
+        id: 10, category: "single", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "ریاضۃ النفس",
+        titleUr: "دشمن سے سبق",
+        urdu: "اپنی خامیاں جاننی ہوں تو میٹھے دوستوں سے زیادہ دشمن کی کڑوی باتوں پر غور کرو۔ دوست لحاظ میں عیب چھپا لیتے ہیں، دشمن سیدھا نشان لگا دیتا ہے۔",
+        roman: "Apni khaamiyaan jaanni hon to meethe doston se ziyaada dushman ki kadwi baaton par ghaur karo. Dost lihaaz mein aib chhupa lete hain, dushman seedha nishaan laga deta hai."
+    },
+    {
+        id: 11, category: "single", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "آفات اللسان",
+        titleUr: "تعریف کا زہر",
+        urdu: "لوگوں کی تعریف آدمی کو سست کر دیتی ہے۔ جب دل یہ مان لے کہ میں بہت اچھا ہو گیا ہوں، تو سفر وہیں رک جاتا ہے۔",
+        roman: "Logon ki ta'reef aadmi ko sust kar deti hai. Jab dil yeh maan le keh main bahut accha ho gaya hoon, to safar wahin ruk jaata hai."
+    },
+    {
+        id: 12, category: "single", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "ذم الدنیا",
+        titleUr: "دنیا کی برائی",
+        urdu: "جو لوگ ہر وقت دنیا کی برائیاں کرتے رہتے ہیں، ان کے دل میں بھی اکثر دنیا ہی بسی ہوتی ہے۔ جس چیز سے دل سچ مچ بھر جائے، زبان اس کا نام بھی نہیں لیتی۔",
+        roman: "Jo log har waqt dunya ki buraaiyaan karte rehte hain, un ke dil mein bhi aksar dunya hi basi hoti hai. Jis cheez se dil sach much bhar jaaye, zabaan us ka naam bhi nahin leti."
+    },
+    {
+        id: 13, category: "single", quarter: "Q4", quarterEn: "Munjiyat", bookRef: "کتاب التوبۃ",
+        titleUr: "کل پر ٹالنا",
+        urdu: "گزرنے والا ہر دن گناہ کی عادت کو پکا اور ہمارے ارادے کو کمزور کر دیتا ہے۔ جو بوجھ آج نہیں اٹھ رہا، وہ کل کیسے اٹھے گا؟",
+        roman: "Guzarne waala har din gunaah ki aadat ko pakka aur hamaare iraade ko kamzor kar deta hai. Jo bojh aaj nahin uth raha, woh kal kaise uthega?"
+    },
+    {
+        id: 14, category: "single", quarter: "Q4", quarterEn: "Munjiyat", bookRef: "الفقر والزہد",
+        titleUr: "زہد کا غرور",
+        urdu: "اگر تمہیں دنیا چھوڑنے پر غرور ہے تو اس کا مطلب ہے دنیا تمہاری نظر میں ابھی بھی بہت قیمتی ہے۔ پتھر پھینک کر ہیرا اٹھانے والا کبھی اپنی قربانی کا ذکر نہیں کرتا۔",
+        roman: "Agar tumhen dunya chhodne par ghuroor hai to is ka matlab hai dunya tumhaari nazar mein abhi bhi bahut qeemti hai. Patthar phenk kar heera uthaane waala kabhi apni qurbaani ka zikr nahin karta."
+    },
+
+    // ================= CATEGORY B: CAROUSELS (15–23) =================
+    {
+        id: 15, category: "carousel", quarter: "Q1", quarterEn: "Ibadat", bookRef: "کتاب العلم",
+        titleUr: "یقین کسے کہتے ہیں",
+        urdu: "یقین صرف بات مان لینے کا نام نہیں، بلکہ اس بات کا عمل میں نظر آنا ہے۔ موت آنے میں شک کسی کو نہیں، پر اس پر یقین رکھنے والے بہت کم ہیں۔",
+        roman: "Yaqeen sirf baat maan lene ka naam nahin, balkeh is baat ka amal mein nazar aana hai. Maut aane mein shakk kisi ko nahin, par is par yaqeen rakhne waale bahut kam hain.",
+        slides: [
+            { u: "یقین صرف بات مان لینے کا نام نہیں،", r: "Yaqeen sirf baat maan lene ka naam nahin," },
+            { u: "بلکہ اس بات کا عمل میں نظر آنا ہے۔", r: "balkeh is baat ka amal mein nazar aana hai." },
+            { u: "موت آنے میں شک کسی کو نہیں، پر اس پر یقین رکھنے والے بہت کم ہیں۔", r: "Maut aane mein shakk kisi ko nahin, par is par yaqeen rakhne waale bahut kam hain." }
+        ]
+    },
+    {
+        id: 16, category: "carousel", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب الالفۃ",
+        titleUr: "دوغلا معیار",
+        urdu: "کوئی اللہ کی نافرمانی کرے تو ہم فوراً کہہ دیتے ہیں کہ اللہ بڑا رحیم ہے۔ پر وہی شخص ہماری عزت پر ذرا سی بات کہہ دے تو ساری نرمی وہیں ختم ہو جاتی ہے۔",
+        roman: "Koi Allah ki naa-farmaani kare to hum fauran keh dete hain keh Allah bada Raheem hai. Par wohi shakhs hamaari izzat par zara si baat keh de to saari narmi wahin khatam ho jaati hai.",
+        slides: [
+            { u: "کوئی اللہ کی نافرمانی کرے تو ہم فوراً کہہ دیتے ہیں، اللہ بڑا رحیم ہے۔", r: "Koi Allah ki naa-farmaani kare to hum fauran keh dete hain, Allah bada Raheem hai." },
+            { u: "پر وہی شخص ہماری عزت پر ذرا سی بات کہہ دے تو...", r: "Par wohi shakhs hamaari izzat par zara si baat keh de to..." },
+            { u: "ساری نرمی وہیں ختم ہو جاتی ہے۔", r: "saari narmi wahin khatam ho jaati hai." }
+        ]
+    },
+    {
+        id: 17, category: "carousel", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب الکسب",
+        titleUr: "انصاف اور احسان",
+        urdu: "معاملات میں انصاف کرنا بس اصل رقم بچانا ہے، اصل منافع احسان کرنے میں ہے۔ دنیا کے کاروبار میں کوئی صرف اصل رقم پر خوش نہیں ہوتا، مگر آخرت کے سودے میں لوگ بس اتنے پر ہی مطمئن ہو جاتے ہیں۔",
+        roman: "Mu'amalat mein insaaf karna bas asl raqam bachaana hai, asl munaafa' ehsaan karne mein hai. Dunya ke kaarobaar mein koi sirf asl raqam par khush nahin hota, magar aakhirat ke saude mein log bas itne par hi mutmain ho jaate hain.",
+        slides: [
+            { u: "معاملات میں انصاف کرنا بس اصل رقم بچانا ہے، اصل منافع احسان میں ہے۔", r: "Mu'amalat mein insaaf karna bas asl raqam bachaana hai, asl munaafa' ehsaan mein hai." },
+            { u: "دنیا کے کاروبار میں کوئی صرف اصل رقم پر خوش نہیں ہوتا،", r: "Dunya ke kaarobaar mein koi sirf asl raqam par khush nahin hota," },
+            { u: "مگر آخرت کے سودے میں لوگ بس اتنے پر ہی مطمئن ہو جاتے ہیں۔", r: "magar aakhirat ke saude mein log bas itne par hi mutmain ho jaate hain." }
+        ]
+    },
+    {
+        id: 18, category: "carousel", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب الالفۃ",
+        titleUr: "سچے دوست",
+        urdu: "ہم سچے دوست نہ ملنے کا رونا اس لیے روتے ہیں کہ ہمیں ایسا ساتھی چاہیے جو ہمارا بوجھ اٹھائے۔ ورنہ جو خود دوسروں کا بوجھ اٹھانے کو تیار ہو، اسے ہر جگہ مخلص لوگ مل جاتے ہیں۔",
+        roman: "Hum sacche dost na milne ka rona is liye rote hain keh hamen aisa saathi chaahiye jo hamaara bojh uthaaye. Warna jo khud doosron ka bojh uthaane ko taiyaar ho, use har jagah mukhlis log mil jaate hain.",
+        slides: [
+            { u: "ہم سچے دوست نہ ملنے کا رونا اس لیے روتے ہیں کہ ہمیں ایسا ساتھی چاہیے جو ہمارا بوجھ اٹھائے۔", r: "Hum sacche dost na milne ka rona is liye rote hain keh hamen aisa saathi chaahiye jo hamaara bojh uthaaye." },
+            { u: "ورنہ جو خود دوسروں کا بوجھ اٹھانے کو تیار ہو،", r: "Warna jo khud doosron ka bojh uthaane ko taiyaar ho," },
+            { u: "اسے ہر جگہ مخلص لوگ مل جاتے ہیں۔", r: "use har jagah mukhlis log mil jaate hain." }
+        ]
+    },
+    {
+        id: 19, category: "carousel", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "آفات اللسان",
+        titleUr: "ہمدردی کے پردے میں غیبت",
+        urdu: "غیبت کا سب سے برا روپ وہ ہے جو ہمدردی کے پردے میں ہو۔ جب کوئی آہ بھر کر کہے کہ افسوس فلاں شخص اس برائی میں پڑ گیا، تو وہ غیبت بھی کر رہا ہوتا ہے اور اپنی نیکی بھی جتا رہا ہوتا ہے۔",
+        roman: "Gheebat ka sab se bura roop woh hai jo hamdardi ke parde mein ho. Jab koi aah bhar kar kahe keh afsos fulaan shakhs is buraai mein pad gaya, to woh gheebat bhi kar raha hota hai aur apni neki bhi jata raha hota hai.",
+        slides: [
+            { u: "غیبت کا سب سے برا روپ وہ ہے جو ہمدردی کے پردے میں ہو۔", r: "Gheebat ka sab se bura roop woh hai jo hamdardi ke parde mein ho." },
+            { u: "جب کوئی آہ بھر کر کہے، \"افسوس فلاں شخص اس برائی میں پڑ گیا...\"", r: "Jab koi aah bhar kar kahe, \"Afsos fulaan shakhs is buraai mein pad gaya...\"" },
+            { u: "تو وہ غیبت بھی کر رہا ہوتا ہے اور اپنی نیکی بھی جتا رہا ہوتا ہے۔", r: "to woh gheebat bhi kar raha hota hai aur apni neki bhi jata raha hota hai." }
+        ]
+    },
+    {
+        id: 20, category: "carousel", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "ذم الحسد",
+        titleUr: "حسد اور اللہ کا قرب",
+        urdu: "حسد دنیا کی چھوٹی چیزوں پر ہوتا ہے جہاں ایک کو ملے تو دوسرے کا نقصان لگتا ہے۔ اللہ کی محبت اور قربت ایسا کھلا آسمان ہے جہاں لاکھوں لوگ آ جائیں تب بھی کسی کا حصہ کم نہیں ہوتا۔",
+        roman: "Hasad dunya ki chhoti cheezon par hota hai jahan ek ko mile to doosre ka nuqsaan lagta hai. Allah ki mohabbat aur qurbat aisa khula aasmaan hai jahan laakhon log aa jaayein tab bhi kisi ka hissa kam nahin hota.",
+        slides: [
+            { u: "حسد دنیا کی چھوٹی چیزوں پر ہوتا ہے جہاں ایک کو ملے تو دوسرے کا نقصان لگتا ہے۔", r: "Hasad dunya ki chhoti cheezon par hota hai jahan ek ko mile to doosre ka nuqsaan lagta hai." },
+            { u: "اللہ کی محبت اور قربت ایسا کھلا آسمان ہے،", r: "Allah ki mohabbat aur qurbat aisa khula aasmaan hai," },
+            { u: "جہاں لاکھوں لوگ آ جائیں تب بھی کسی کا حصہ کم نہیں ہوتا۔", r: "jahan laakhon log aa jaayein tab bhi kisi ka hissa kam nahin hota." }
+        ]
+    },
+    {
+        id: 21, category: "carousel", quarter: "Q4", quarterEn: "Munjiyat", bookRef: "الصبر والشکر",
+        titleUr: "خوشحالی میں صبر",
+        urdu: "مجبوری اور تنگی میں صبر کرنا آسان ہے کیونکہ حالات خود ہی ہاتھ باندھ دیتے ہیں۔ اصل امتحان خوشحالی اور طاقت میں ہوتا ہے، جب ہر راستہ کھلا ہو اور آدمی خود اپنے آپ کو روک لے۔",
+        roman: "Majboori aur tangi mein sabr karna aasaan hai kyunke haalaat khud hi haath baandh dete hain. Asl imtihaan khush-haali aur taaqat mein hota hai, jab har raasta khula ho aur aadmi khud apne aap ko rok le.",
+        slides: [
+            { u: "مجبوری اور تنگی میں صبر کرنا آسان ہے کیونکہ حالات خود ہی ہاتھ باندھ دیتے ہیں۔", r: "Majboori aur tangi mein sabr karna aasaan hai kyunke haalaat khud hi haath baandh dete hain." },
+            { u: "اصل امتحان خوشحالی اور طاقت میں ہوتا ہے،", r: "Asl imtihaan khush-haali aur taaqat mein hota hai," },
+            { u: "جب ہر راستہ کھلا ہو اور آدمی خود اپنے آپ کو روک لے۔", r: "jab har raasta khula ho aur aadmi khud apne aap ko rok le." }
+        ]
+    },
+    {
+        id: 22, category: "carousel", quarter: "Q4", quarterEn: "Munjiyat", bookRef: "المراقبۃ والمحاسبۃ",
+        titleUr: "بیکار گھنٹے",
+        urdu: "قیامت کے دن صرف گناہوں والے وقت پر ہی رونا نہیں آئے گا۔ عمر کے وہ خالی گھنٹے بھی بہت تڑپائیں گے جن میں بظاہر کوئی گناہ نہیں تھا، بس یونہی بیکار گزر گئے۔",
+        roman: "Qiyaamat ke din sirf gunaahon waale waqt par hi rona nahin aayega. Umr ke woh khaali ghante bhi bahut tadpaayenge jin mein ba-zaahir koi gunaah nahin tha, bas yunhi bekaar guzar gaye.",
+        slides: [
+            { u: "قیامت کے دن صرف گناہوں والے وقت پر ہی رونا نہیں آئے گا۔", r: "Qiyaamat ke din sirf gunaahon waale waqt par hi rona nahin aayega." },
+            { u: "عمر کے وہ خالی گھنٹے بھی بہت تڑپائیں گے جن میں بظاہر کوئی گناہ نہیں تھا،", r: "Umr ke woh khaali ghante bhi bahut tadpaayenge jin mein ba-zaahir koi gunaah nahin tha," },
+            { u: "بس یونہی بیکار گزر گئے۔", r: "bas yunhi bekaar guzar gaye." }
+        ]
+    },
+    {
+        id: 23, category: "carousel", quarter: "Q4", quarterEn: "Munjiyat", bookRef: "النیۃ والإخلاص",
+        titleUr: "زبان اور نیت",
+        urdu: "زبان سے کہہ دینے سے نیت نہیں بن جاتی۔ جیسے پیٹ بھرا آدمی صرف سوچنے سے بھوک نہیں جگا سکتا، ویسے ہی دنیا سے بھرا دل صرف الفاظ سے اپنا عمل اللہ کے لیے خالص نہیں کر سکتا۔",
+        roman: "Zabaan se keh dene se niyyat nahin ban jaati. Jaise pet bhara aadmi sirf sochne se bhook nahin jaga sakta, waise hi dunya se bhara dil sirf alfaaz se apna amal Allah ke liye khaalis nahin kar sakta.",
+        slides: [
+            { u: "زبان سے کہہ دینے سے نیت نہیں بن جاتی۔", r: "Zabaan se keh dene se niyyat nahin ban jaati." },
+            { u: "جیسے پیٹ بھرا آدمی صرف سوچنے سے بھوک نہیں جگا سکتا،", r: "Jaise pet bhara aadmi sirf sochne se bhook nahin jaga sakta," },
+            { u: "ویسے ہی دنیا سے بھرا دل صرف الفاظ سے اپنا عمل اللہ کے لیے خالص نہیں کر سکتا۔", r: "waise hi dunya se bhara dil sirf alfaaz se apna amal Allah ke liye khaalis nahin kar sakta." }
+        ]
+    },
+
+    // ================= CATEGORY C: DEEP UNABRIDGED (24–30) =================
+    {
+        id: 24, category: "deep", quarter: "Q1", quarterEn: "Ibadat", bookRef: "اسرار الحج",
+        titleUr: "اصل فرمانبرداری",
+        urdu: "جس حکم کا فائدہ سمجھ میں آ جائے، اسے تو عقل بھی مان لیتی ہے۔ اصل بندگی ان احکام کو ماننے میں ہے جن کی وجہ سمجھ نہ آئے، بس اللہ کا حکم جان کر سر جھکا دیا جائے۔",
+        roman: "Jis hukm ka faaida samajh mein aa jaaye, use to aql bhi maan leti hai. Asl bandagi un ahkaam ko maanne mein hai jin ki wajah samajh na aaye, bas Allah ka hukm jaan kar sar jhuka diya jaaye."
+    },
+    {
+        id: 25, category: "deep", quarter: "Q2", quarterEn: "Adat", bookRef: "آداب النکاح",
+        titleUr: "گھر کی ریاضت",
+        urdu: "اکیلے مصلے پر بیٹھ کر عبادت کر لینا آسان ہے۔ گھر والوں کی کڑوی باتیں سہنا، ان کے لیے حلال کمانا اور ان کے حق ادا کرنا انسان کی اندرونی خود غرضی کا اصل امتحان ہے۔",
+        roman: "Akele musalle par baith kar ibaadat kar lena aasaan hai. Ghar waalon ki kadwi baaten sehna, un ke liye halaal kamaana aur un ke haq ada karna insaan ki andarooni khud-gharzi ka asl imtihaan hai."
+    },
+    {
+        id: 26, category: "deep", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "ذم الدنیا",
+        titleUr: "دنیا اور آخرت",
+        urdu: "دنیا اور آخرت کا فرق چیزوں سے نہیں، دل کی نیت سے ہوتا ہے۔ عبادت کی طاقت کے لیے کھایا ہوا لقمہ آخرت ہے، اور نام کمانے کے لیے پڑھی گئی نماز بھی دنیا ہے۔",
+        roman: "Dunya aur aakhirat ka farq cheezon se nahin, dil ki niyyat se hota hai. Ibaadat ki taaqat ke liye khaaya hua luqma aakhirat hai, aur naam kamaane ke liye padhi gayi namaaz bhi dunya hai."
+    },
+    {
+        id: 27, category: "deep", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "ذم الجاہ والریاء",
+        titleUr: "رتبے کی بھوک",
+        urdu: "عزت اور رتبے کا لالچ پیسے کے لالچ سے زیادہ خطرناک ہے۔ پیسہ تو بے جان چیزیں خریدتا ہے، مگر رتبے کی بھوک انسانوں کے دلوں کو اپنا غلام بنانا چاہتی ہے۔",
+        roman: "Izzat aur rutbe ka laalach paise ke laalach se ziyaada khatarnaak hai. Paisa to be-jaan cheezen khareedta hai, magar rutbe ki bhook insaanon ke dilon ko apna ghulaam banaana chaahti hai."
+    },
+    {
+        id: 28, category: "deep", quarter: "Q3", quarterEn: "Muhlikat", bookRef: "ذم الغرور",
+        titleUr: "علم اور حال",
+        urdu: "اخلاص اور خدا کی محبت پر اچھی باتیں کر لینا صرف زبان کا ہنر ہے۔ سب سے بڑا دھوکا یہ ہے کہ آدمی جن اونچی باتوں کو بیان کر لیتا ہے، خود کو ان کے قابل بھی سمجھ بیٹھے۔",
+        roman: "Ikhlaas aur Khuda ki mohabbat par acchi baaten kar lena sirf zabaan ka hunar hai. Sab se bada dhoka yeh hai keh aadmi jin oonchi baaton ko bayaan kar leta hai, khud ko un ke qaabil bhi samajh baithe."
+    },
+    {
+        id: 29, category: "deep", quarter: "Q4", quarterEn: "Munjiyat", bookRef: "الخوف والرجاء",
+        titleUr: "موت کا سخت وقت",
+        urdu: "جس دل میں دنیا کی محبت بہت گہری ہو، اس کے لیے مرنے کا وقت بڑا سخت ہوتا ہے۔ جب موت ایک دم اس کی ساری پیاری چیزیں چھینتی ہے تو کمزور ایمان والا دل اندر ہی اندر اپنے رب سے شکوہ کر بیٹھتا ہے، اور آخری وقت بگڑنے کے لیے بس اتنا ہی کافی ہے۔",
+        roman: "Jis dil mein dunya ki mohabbat bahut gehri ho, us ke liye marne ka waqt bada sakht hota hai. Jab maut ek dam us ki saari pyaari cheezen chheenti hai to kamzor imaan waala dil andar hi andar apne Rabb se shikwa kar baithta hai, aur aakhri waqt bigadne ke liye bas itna hi kaafi hai."
+    },
+    {
+        id: 30, category: "deep", quarter: "Q4", quarterEn: "Munjiyat", bookRef: "کتاب المحبۃ",
+        titleUr: "روشنی کا پردہ",
+        urdu: "بعض چیزیں چھپے ہونے سے نہیں، بہت زیادہ سامنے رہنے سے نظر نہیں آتیں۔ ہر جگہ اور ہر ذرے میں اللہ کی نشانیاں اس قدر مسلسل ہیں کہ غافل آنکھ انہیں الگ سے پہچان ہی نہیں پاتی۔",
+        roman: "Baaz cheezen chhupe hone se nahin, bahut ziyaada saamne rehne se nazar nahin aatein. Har jagah aur har zarre mein Allah ki nishaaniyaan is qadar musalsal hain keh ghaafil aankh unhen alag se pehchaan hi nahin paati."
+    }
+];
+
+const QUARTER_LABELS = {
+    Q1: "ربع العبادات",
+    Q2: "ربع العادات",
+    Q3: "ربع المہلکات",
+    Q4: "ربع المنجیات"
+};
+
+const state = {
+    filter: "all",
+    theme: "theme-parchment",
+    font: "font-nastaliq",
+    ratio: "portrait",
+    lang: "both",
+    handle: "@ghazalialashari",
+    expandedCarousels: new Set()
+};
+
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function buildCardElement(item, slideIndex = null) {
+    const isSlide = slideIndex !== null;
+    const urduText = isSlide ? item.slides[slideIndex].u : item.urdu;
+    const romanText = isSlide ? item.slides[slideIndex].r : item.roman;
+    const padNum = String(item.id).padStart(2, "0");
+
+    const card = document.createElement("div");
+    card.className = [
+        "ig-card",
+        state.theme,
+        state.font,
+        state.ratio === "square" ? "square" : "",
+        state.lang === "urdu-only" ? "hide-roman" : ""
+    ].filter(Boolean).join(" ");
+
+    card.dataset.filename = isSlide
+        ? `aina-e-dil-${padNum}-slide-${slideIndex + 1}.png`
+        : `aina-e-dil-${padNum}.png`;
+
+    // Architectural Frames & Corners
+    card.innerHTML = `
+        <div class="frame-outer"></div>
+        <div class="frame-inner"></div>
+        <div class="corner tl">${CORNER_SVG}</div>
+        <div class="corner tr">${CORNER_SVG}</div>
+        <div class="corner bl">${CORNER_SVG}</div>
+        <div class="corner br">${CORNER_SVG}</div>
+
+        <div class="ig-top">
+            <span class="ig-quarter-tag">${item.quarterEn} • ${padNum}</span>
+            <span class="ig-book-title">آئینۂ دل &nbsp;|&nbsp; ${QUARTER_LABELS[item.quarter]}</span>
+        </div>
+
+        <div class="ig-body">
+            <div class="ig-heading-ur">${item.titleUr}</div>
+            <div class="ig-urdu" contenteditable="true" spellcheck="false">${urduText}</div>
+            <div class="ig-divider"></div>
+            <div class="ig-roman" contenteditable="true" spellcheck="false">${romanText}</div>
+        </div>
+
+        <div class="ig-bottom">
+            <span class="ig-handle">${escapeHtml(state.handle)}</span>
+            ${isSlide ? `<span class="ig-slide-badge">SLIDE ${slideIndex + 1} / ${item.slides.length}</span>` : ""}
+            <span class="ig-attrib">از افکارِ امام غزالیؒ • ${item.bookRef}</span>
+        </div>
+    `;
+    return card;
+}
+
+function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+}
+
+async function exportCardToPng(cardEl, customName) {
+    if (document.activeElement) document.activeElement.blur();
+    await document.fonts.ready;
+    await new Promise(r => setTimeout(r, 80));
+
+    const canvas = await html2canvas(cardEl, {
+        scale: 2, // 540x675 => exact 1080x1350 PNG
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: null,
+        logging: false
+    });
+
+    const link = document.createElement("a");
+    link.download = customName || cardEl.dataset.filename;
+    link.href = canvas.toDataURL("image/png", 1.0);
+    link.click();
+}
+
+function copyCaption(item) {
+    const caption =
+`${item.titleUr}
+
+${item.urdu}
+
+${item.roman}
+
+— از افکارِ امام ابو حامد الغزالیؒ (مستنبط از احیاء علوم الدین: ${QUARTER_LABELS[item.quarter]}، ${item.bookRef})
+
+${state.handle}
+#AinaEDil #ImamGhazali #IhyaUlumAlDin #UrduWisdom #Tazkiyah`;
+
+    navigator.clipboard.writeText(caption).then(() => {
+        showToast(`Copied caption for Post #${String(item.id).padStart(2, "0")}`);
+    }).catch(() => {
+        showToast("Clipboard blocked — copy directly from the card.");
+    });
+}
+
+function getFilteredQuotes() {
+    return QUOTES.filter(q => {
+        if (state.filter === "all") return true;
+        if (["single", "carousel", "deep"].includes(state.filter)) return q.category === state.filter;
+        return q.quarter === state.filter;
+    });
+}
+
+function render() {
+    const workspace = document.getElementById("workspace");
+    workspace.innerHTML = "";
+
+    const list = getFilteredQuotes();
+    document.getElementById("countStatus").textContent = `Showing ${list.length} of ${QUOTES.length} curated posts`;
+
+    list.forEach(item => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "card-wrapper";
+
+        const isCarousel = item.category === "carousel";
+        const isExpanded = state.expandedCarousels.has(item.id);
+
+        // Action Bar above Card
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const meta = document.createElement("span");
+        meta.className = "card-meta-tag";
+        meta.textContent = `#${String(item.id).padStart(2, "0")} • ${item.category.toUpperCase()} • ${item.quarter}`;
+
+        const btns = document.createElement("div");
+        btns.className = "card-btn-group";
+
+        if (isCarousel) {
+            const toggleBtn = document.createElement("button");
+            toggleBtn.className = "btn btn-secondary btn-sm";
+            toggleBtn.textContent = isExpanded ? "Collapse to 1 Card" : `Split ${item.slides.length} Slides`;
+            toggleBtn.onclick = () => {
+                if (isExpanded) state.expandedCarousels.delete(item.id);
+                else state.expandedCarousels.add(item.id);
+                render();
+            };
+            btns.appendChild(toggleBtn);
+        }
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn btn-secondary btn-sm";
+        copyBtn.textContent = "Copy Caption";
+        copyBtn.onclick = () => copyCaption(item);
+        btns.appendChild(copyBtn);
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "btn btn-primary btn-sm";
+        dlBtn.textContent = isCarousel && isExpanded ? `Download All ${item.slides.length} Slides` : "Download PNG";
+        dlBtn.onclick = async () => {
+            const cards = wrapper.querySelectorAll(".ig-card");
+            for (const c of cards) {
+                await exportCardToPng(c);
+                await new Promise(r => setTimeout(r, 220));
+            }
+            showToast(`Exported Post #${String(item.id).padStart(2, "0")}`);
+        };
+        btns.appendChild(dlBtn);
+
+        actions.appendChild(meta);
+        actions.appendChild(btns);
+        wrapper.appendChild(actions);
+
+        // Render Single Card OR Expanded Carousel Slides
+        if (isCarousel && isExpanded) {
+            const shelf = document.createElement("div");
+            shelf.className = "carousel-shelf";
+            item.slides.forEach((_, idx) => {
+                shelf.appendChild(buildCardElement(item, idx));
+            });
+            wrapper.appendChild(shelf);
+        } else {
+            wrapper.appendChild(buildCardElement(item, null));
+        }
+
+        workspace.appendChild(wrapper);
+    });
+}
+
+// Event Bindings
+document.getElementById("filterSelect").addEventListener("change", e => { state.filter = e.target.value; render(); });
+document.getElementById("themeSelect").addEventListener("change", e => { state.theme = e.target.value; render(); });
+document.getElementById("fontSelect").addEventListener("change", e => { state.font = e.target.value; render(); });
+document.getElementById("ratioSelect").addEventListener("change", e => { state.ratio = e.target.value; render(); });
+document.getElementById("langSelect").addEventListener("change", e => { state.lang = e.target.value; render(); });
+document.getElementById("handleInput").addEventListener("input", e => {
+    state.handle = e.target.value;
+    document.querySelectorAll(".ig-handle").forEach(el => el.textContent = state.handle);
+});
+
+document.getElementById("exportAllBtn").addEventListener("click", async () => {
+    const allCards = Array.from(document.querySelectorAll(".ig-card"));
+    const progressEl = document.getElementById("exportProgress");
+    if (!allCards.length) return;
+
+    for (let i = 0; i < allCards.length; i++) {
+        progressEl.textContent = `Exporting image ${i + 1} of ${allCards.length}...`;
+        allCards[i].scrollIntoView({ behavior: "instant", block: "center" });
+        await exportCardToPng(allCards[i]);
+        await new Promise(r => setTimeout(r, 320));
+    }
+    progressEl.textContent = `Finished exporting ${allCards.length} PNGs.`;
+    showToast(`Exported ${allCards.length} Instagram PNG images!`);
+});
+
+// Initial Render
+render();
+</script>
+
+</body>
+</html>
